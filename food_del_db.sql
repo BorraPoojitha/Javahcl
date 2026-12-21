@@ -143,4 +143,196 @@ Select * from menu_items;
 Select * from restaurants;
 Select * from customers;
 
+-- INSERT OPERATION
+
+INSERT INTO customers (customer_name, phone, city)
+VALUES
+('prudhvi', '9182063355', 'patai'),
+('raghu', '9182063355', 'patai');
+
+
+-- SELECT ALL RECORDS
+
+SELECT * FROM customers;
+
+SELECT * FROM restaurants;
+
+SELECT * FROM menu_items;
+
+SELECT * FROM orders;
+
+SELECT * FROM order_items;
+
+SELECT * FROM payments;
+
+
+-- IN OPERATOR
+
+SELECT *
+FROM customers
+WHERE city IN ('patai', 'pune', 'earth515');
+
+
+-- NOT IN OPERATOR
+
+SELECT *
+FROM customers
+WHERE city NOT IN ('patai', 'pune', 'earth515');
+
+
+-- BETWEEN OPERATOR
+
+SELECT *
+FROM menu_items
+WHERE price BETWEEN 100 AND 500;
+
+
+-- LIKE OPERATOR (Contains 65)
+
+SELECT *
+FROM menu_items
+WHERE item_name LIKE '%65%';
+
+
+-- LIKE OPERATOR (Second character is e)
+
+SELECT *
+FROM menu_items
+WHERE item_name LIKE '_e%';
+
+
+-- UPDATE OPERATION
+
+-- UPDATE customers
+-- SET phone = '100'
+-- WHERE customer_id = 20;
+
+
+-- DELETE OPERATION
+
+-- DELETE FROM menu_items
+-- WHERE item_id = 1;
+
+
+-- TRUNCATE TABLE
+
+-- TRUNCATE TABLE customers;
+
+
+-- DROP TABLE
+
+-- DROP TABLE customers;
+
+
+-- INNER JOIN (TWO TABLES)
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.order_date,
+    o.total_amount
+FROM customers c
+INNER JOIN orders o
+ON c.customer_id = o.customer_id;
+
+
+-- INNER JOIN (THREE TABLES)
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.order_date,
+    r.restaurant_name,
+    o.total_amount
+FROM customers c
+INNER JOIN orders o
+ON c.customer_id = o.customer_id
+INNER JOIN restaurants r
+ON o.restaurant_id = r.restaurant_id;
+
+
+-- LEFT JOIN
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
+
+
+-- RIGHT JOIN
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+RIGHT JOIN orders o
+ON c.customer_id = o.customer_id;
+
+
+-- FULL OUTER JOIN USING UNION
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+
+UNION
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+RIGHT JOIN orders o
+ON c.customer_id = o.customer_id;
+
+
+-- FULL OUTER JOIN USING UNION ALL
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+
+UNION ALL
+
+SELECT
+    c.customer_name,
+    o.order_id,
+    o.total_amount
+FROM customers c
+RIGHT JOIN orders o
+ON c.customer_id = o.customer_id
+WHERE c.customer_id IS NULL;
+
+
+-- CROSS JOIN
+
+SELECT
+    c.customer_name,
+    r.restaurant_name
+FROM customers c
+CROSS JOIN restaurants r;
+
+
+-- SELF JOIN (Customers from the same city)
+
+SELECT
+    c1.customer_name AS customer1,
+    c2.customer_name AS customer2,
+    c1.city
+FROM customers c1
+INNER JOIN customers c2
+ON c1.city = c2.city
+AND c1.customer_id < c2.customer_id;
 show databases;
